@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Visão Clara Ótica — site de demonstração de ótica fictícia em São Roque-SP.">
+<title>Visão Clara Ótica — São Roque-SP | Site de Demonstração</title>
+<style>
+:root{--bg:#f4f6f7;--surface:#ffffff;--surface2:#e3ebee;--text:#1d2a2e;--muted:#455a60;--accent:#0b5f6e;--accent2:#8a5a00;--border:#c8d6da;--header:#ffffff;--shadow:0 4px 18px rgba(0,0,0,.08);--radius:16px}
+@media (prefers-color-scheme: dark){:root{--bg:#121a1c;--surface:#1d282b;--surface2:#28373b;--text:#eef6f7;--muted:#bfd0d4;--accent:#6fd3e0;--accent2:#f0b64f;--border:#3d545a;--header:#182225;--shadow:0 4px 18px rgba(0,0,0,.4)}}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+img{max-width:100%;display:block}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.container{width:min(1120px,92%);margin:0 auto}
+.demo-badge{position:fixed;bottom:14px;right:14px;z-index:60;background:var(--accent);color:#fff;font-weight:700;font-size:.82rem;padding:.55rem .9rem;border-radius:999px;box-shadow:var(--shadow)}
+.topbar{background:var(--accent);color:#fff;text-align:center;font-size:.85rem;padding:.4rem 1rem}
+header.site-header{position:sticky;top:0;z-index:50;background:var(--header);border-bottom:1px solid var(--border);box-shadow:var(--shadow)}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.8rem 0}
+.logo{font-size:1.35rem;font-weight:800;color:var(--text)}
+.logo span{color:var(--accent)}
+nav.main-nav ul{display:flex;gap:1.2rem;list-style:none}
+nav.main-nav a{color:var(--text);font-weight:600}
+.menu-btn{display:none;background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:.5rem .8rem;font-size:1.1rem;cursor:pointer;color:var(--text)}
+.hero{padding:3rem 0 2rem}
+.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:center}
+.hero h1{font-size:2.4rem;line-height:1.15;margin-bottom:1rem}
+.hero h1 em{color:var(--accent);font-style:normal}
+.hero p{color:var(--muted);margin-bottom:1.4rem}
+.btn{display:inline-block;background:var(--accent);color:#fff;padding:.8rem 1.4rem;border-radius:999px;font-weight:700;border:none;cursor:pointer;font-size:1rem}
+.btn:hover{text-decoration:none;opacity:.92}
+.btn.secondary{background:var(--surface2);color:var(--text);border:1px solid var(--border)}
+.hero img{border-radius:var(--radius);box-shadow:var(--shadow);aspect-ratio:4/3;object-fit:cover;width:100%}
+section{padding:2.8rem 0}
+section h2{font-size:1.9rem;margin-bottom:.5rem}
+.section-sub{color:var(--muted);margin-bottom:1.6rem}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.2rem}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+.card img{aspect-ratio:16/10;object-fit:cover;width:100%}
+.card-body{padding:1.1rem}
+.card-body h3{margin-bottom:.4rem}
+.card-body p{color:var(--muted);font-size:.95rem}
+.price{font-weight:800;color:var(--accent);margin-top:.6rem}
+.filters{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:1rem}
+.filter-btn{background:var(--surface);color:var(--text);border:1px solid var(--border);padding:.5rem 1rem;border-radius:999px;cursor:pointer;font-weight:600}
+.filter-btn.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.search-row{margin-bottom:1.4rem}
+.search-row label{font-weight:700;display:block;margin-bottom:.3rem}
+.search-row input,form.sim-form input,form.sim-form select{width:100%;padding:.7rem .9rem;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:var(--text);font-size:1rem}
+.sim-wrap{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;align-items:start}
+.sim-box{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.4rem;box-shadow:var(--shadow)}
+form.sim-form{display:grid;gap:1rem}
+form.sim-form label{font-weight:700;display:block;margin-bottom:.3rem}
+.result-box{background:var(--surface2);border:1px dashed var(--accent);border-radius:var(--radius);padding:1.4rem;min-height:180px}
+.result-box h3{margin-bottom:.6rem}
+.hidden{display:none}
+.testimonials{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.2rem}
+.testimonial{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.3rem;box-shadow:var(--shadow)}
+.stars{color:var(--accent2);font-size:1.1rem;letter-spacing:.1rem;margin-bottom:.5rem}
+.testimonial p{color:var(--muted)}
+.testimonial .author{margin-top:.8rem;font-weight:700;color:var(--text)}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+.contact-box{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.4rem}
+.contact-box h3{margin-bottom:.8rem}
+.contact-box ul{list-style:none}
+.contact-box li{margin-bottom:.5rem;color:var(--muted)}
+footer.site-footer{background:var(--surface2);border-top:1px solid var(--border);padding:2rem 0;margin-top:1rem}
+footer.site-footer p{color:var(--muted);font-size:.92rem;margin-bottom:.5rem;text-align:center}
+@media (max-width:760px){.hero-grid,.sim-wrap,.contact-grid{grid-template-columns:1fr}.hero h1{font-size:1.9rem}.menu-btn{display:block}nav.main-nav{display:none;width:100%}nav.main-nav.open{display:block}nav.main-nav ul{flex-direction:column;padding:1rem 0}.header-inner{flex-wrap:wrap}}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+@media (prefers-color-scheme: dark){.btn,.filter-btn.active,.topbar,.demo-badge{color:#0d2226}}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:0.01ms !important;animation-iteration-count:1 !important;transition-duration:0.01ms !important}html{scroll-behavior:auto !important}}
+</style>
+</head>
+<body>
+<div class="topbar">Site de demonstração • Portfólio — negócio fictício, sem atendimento real</div>
+<div class="demo-badge">Site de demonstração • Portfólio</div>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="logo" href="#inicio">Visão<span>Clara</span> Ótica</a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mainNav">☰ Menu</button>
+    <nav class="main-nav" id="mainNav" aria-label="Navegação principal">
+      <ul>
+        <li><a href="#inicio">Início</a></li>
+        <li><a href="#armacoes">Armações e serviços</a></li>
+        <li><a href="#simular">Simular óculos</a></li>
+        <li><a href="#depoimentos">Depoimentos</a></li>
+        <li><a href="#contato">Contato</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="inicio">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="container hero-grid">
+      <div>
+        <h1 id="hero-title">Enxergue melhor com atendimento claro e sem pressa em <em>São Roque</em></h1>
+        <p>Ótica fictícia criada para demonstração de portfólio. Armações, lentes e exame de vista apresentados de forma simples — nenhum produto, preço ou agendamento aqui é real.</p>
+        <p><a class="btn" href="#simular">Simular meus óculos</a> <a class="btn secondary" href="#armacoes">Ver armações</a></p>
+      </div>
+      <img src="https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=1200&amp;q=80&amp;auto=format&amp;fit=crop" alt="Óculos de sol sobre superfície clara, em destaque na vitrine da ótica">
+    </div>
+  </section>
+  <section id="armacoes" aria-labelledby="armacoes-title">
+    <div class="container">
+      <h2 id="armacoes-title">Armações e serviços</h2>
+      <p class="section-sub">Itens fictícios de demonstração, com valores apenas ilustrativos. Use os filtros ou a busca para encontrar uma opção.</p>
+      <div class="filters" role="group" aria-label="Filtrar por categoria">
+        <button class="filter-btn active" type="button" data-filter="todos">Todos</button>
+        <button class="filter-btn" type="button" data-filter="grau">Óculos de grau</button>
+        <button class="filter-btn" type="button" data-filter="sol">Óculos de sol</button>
+        <button class="filter-btn" type="button" data-filter="servico">Serviços</button>
+      </div>
+      <div class="search-row">
+        <label for="busca">Buscar armação ou serviço</label>
+        <input type="search" id="busca" placeholder="Ex.: acetato, solar, exame, ajuste...">
+      </div>
+      <div class="cards" id="listaItens">
+        <article class="card" data-cat="grau" data-name="armação acetato clássica óculos de grau">
+          <img src="https://images.unsplash.com/photo-1591076482161-42ce6da69f67?w=1200&amp;q=80&amp;auto=format&amp;fit=crop" alt="Armação de óculos de grau em acetato sobre mesa">
+          <div class="card-body">
+            <h3>Armação em acetato — clássica</h3>
+            <p>Armação leve e resistente para uso diário, com medidas explicadas na loja e ajuste incluído na demonstração.</p>
+            <p class="price">A partir de R$ 249 (ilustrativo)</p>
+          </div>
+        </article>
+        <article class="card" data-cat="grau" data-name="armação metal leve óculos de grau">
+          <img src="https://images.unsplash.com/photo-1574258495973-f010dfbb5371?w=1200&amp;q=80&amp;auto=format&amp;fit=crop" alt="Óculos de grau com armação fina de metal">
+          <div class="card-body">
+            <h3>Armação em metal — leve</h3>
+            <p>Modelo fino para quem passa o dia de óculos, com plaquetas ajustáveis e opções de cores neutras.</p>
+            <p class="price">A partir de R$ 199 (ilustrativo)</p>
+          </div>
+        </article>
+        <article class="card" data-cat="sol" data-name="óculos de sol proteção uv solar">
+          <img src="https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=1200&amp;q=80&amp;auto=format&amp;fit=crop" alt="Óculos de sol com lentes escuras e proteção UV">
+          <div class="card-body">
+            <h3>Óculos de sol com proteção UV</h3>
+            <p>Modelos solares de demonstração com proteção UV400, para praia, direção e uso diário ao ar livre.</p>
+            <p class="price">A partir de R$ 179 (ilustrativo)</p>
+          </div>
+        </article>
+        <article class="card" data-cat="servico" data-name="exame de vista avaliação visual serviço">
+          <img src="https://images.unsplash.com/photo-1508296695146-257a814070b4?w=1200&amp;q=80&amp;auto=format&amp;fit=crop" alt="Óculos apoiados sobre livro durante avaliação visual">
+          <div class="card-body">
+            <h3>Exame de vista — encaminhamento</h3>
+            <p>Orientação para agendar avaliação visual com profissional habilitado e entender a receita antes de escolher as lentes.</p>
+            <p class="price">Consulte condições (ilustrativo)</p>
+          </div>
+        </article>
+      </div>
+      <p id="semResultado" class="hidden">Nenhum item encontrado para essa busca.</p>
+    </div>
+  </section>
+  <section id="simular" aria-labelledby="simular-title">
+    <div class="container">
+      <h2 id="simular-title">Simule seus óculos completos</h2>
+      <p class="section-sub">Escolha a armação, o tipo de lente e os tratamentos. A simulação mostra uma estimativa ilustrativa — nada é enviado de verdade.</p>
+      <div class="sim-wrap">
+        <div class="sim-box">
+          <form class="sim-form" id="simForm">
+            <div>
+              <label for="armacao">Armação</label>
+              <select id="armacao" required>
+                <option value="" selected>Selecione...</option>
+                <option value="metal" data-preco="199" data-nome="Armação em metal — leve">Metal leve — R$ 199</option>
+                <option value="acetato" data-preco="249" data-nome="Armação em acetato — clássica">Acetato clássica — R$ 249</option>
+                <option value="premium" data-preco="349" data-nome="Armação premium">Premium — R$ 349</option>
+              </select>
+            </div>
+            <div>
+              <label for="lente">Tipo de lente</label>
+              <select id="lente" required>
+                <option value="" selected>Selecione...</option>
+                <option value="simples" data-preco="180" data-nome="Lente visão simples">Visão simples — R$ 180</option>
+                <option value="multifocal" data-preco="520" data-nome="Lente multifocal">Multifocal — R$ 520</option>
+                <option value="fotossensivel" data-preco="420" data-nome="Lente fotossensível">Fotossensível — R$ 420</option>
+              </select>
+            </div>
+            <div>
+              <label for="extra">Tratamento adicional</label>
+              <select id="extra">
+                <option value="0" data-nome="Sem tratamento adicional" selected>Nenhum</option>
+                <option value="90" data-nome="Antirreflexo">Antirreflexo (+ R$ 90)</option>
+                <option value="120" data-nome="Filtro de luz azul">Filtro de luz azul (+ R$ 120)</option>
+                <option value="190" data-nome="Antirreflexo + luz azul">Antirreflexo + luz azul (+ R$ 190)</option>
+              </select>
+            </div>
+            <div>
+              <label for="parcelas">Parcelamento desejado</label>
+              <select id="parcelas">
+                <option value="1" selected>À vista</option>
+                <option value="3">3x sem juros (ilustrativo)</option>
+                <option value="6">6x sem juros (ilustrativo)</option>
+                <option value="10">10x sem juros (ilustrativo)</option>
+              </select>
+            </div>
+            <div>
+              <label for="nome">Seu nome (apenas para o resumo)</label>
+              <input type="text" id="nome" autocomplete="name" placeholder="Ex.: Maria Silva">
+            </div>
+            <button class="btn" type="submit">Ver estimativa e resumo</button>
+          </form>
+        </div>
+        <div class="result-box" id="resultado" aria-live="polite">
+          <h3>Sua estimativa aparece aqui</h3>
+          <p>Preencha o formulário ao lado para ver o valor ilustrativo, a parcela estimada e o resumo dos óculos simulados.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="depoimentos" aria-labelledby="depoimentos-title">
+    <div class="container">
+      <h2 id="depoimentos-title">Depoimentos fictícios</h2>
+      <p class="section-sub">Depoimentos inventados apenas para demonstrar o layout — não são de clientes reais.</p>
+      <div class="testimonials">
+        <div class="testimonial">
+          <p class="stars" role="img" aria-label="Avaliação de 5 de 5 estrelas">★★★★★</p>
+          <p>“Atendimento sem pressa e cada lente explicada com calma. Foi só uma demonstração, mas o site passa exatamente essa confiança.”</p>
+          <p class="author">Cliente fictícia — Óculos de grau</p>
+        </div>
+        <div class="testimonial">
+          <p class="stars" role="img" aria-label="Avaliação de 5 de 5 estrelas">★★★★★</p>
+          <p>“Gostei de simular o valor completo antes de ir à loja, com parcela e tratamentos bem claros.”</p>
+          <p class="author">Cliente fictício — Multifocal</p>
+        </div>
+        <div class="testimonial">
+          <p class="stars" role="img" aria-label="Avaliação de 5 de 5 estrelas">★★★★★</p>
+          <p>“Site leve no celular, letra boa de ler e botão de simulação fácil de achar. É o que uma ótica de bairro precisa.”</p>
+          <p class="author">Cliente fictícia — Óculos de sol</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="contato" aria-labelledby="contato-title">
+    <div class="container">
+      <h2 id="contato-title">Contato e endereço fictícios</h2>
+      <p class="section-sub">Dados inventados para demonstração. Não ligue nem compareça: a ótica não existe.</p>
+      <div class="contact-grid">
+        <div class="contact-box">
+          <h3>Endereço fictício</h3>
+          <ul>
+            <li>Rua das Flores, 321 — Centro</li>
+            <li>São Roque-SP (endereço fictício)</li>
+            <li>Seg a sex, 9h às 18h • Sáb, 9h às 13h</li>
+          </ul>
+        </div>
+        <div class="contact-box">
+          <h3>Canais fictícios</h3>
+          <ul>
+            <li>Telefone fictício: (11) 90000-0000</li>
+            <li>E-mail fictício: contato@visaoclara.example</li>
+            <li>WhatsApp fictício no mesmo número</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <p>Visão Clara Ótica — negócio fictício criado apenas para demonstração de portfólio. Nenhum produto, preço ou serviço anunciado aqui é real.</p>
+    <p>Site desenvolvido por Vinícius Almendanha de Souza — Analista de Suporte de TI e estudante de Sistemas para Internet na FATEC São Roque. HTML, CSS e JavaScript puros.</p>
+  </div>
+</footer>
+<script>
+(function(){
+var menuBtn=document.getElementById('menuBtn');
+var nav=document.getElementById('mainNav');
+menuBtn.addEventListener('click',function(){
+  var open=nav.classList.toggle('open');
+  menuBtn.setAttribute('aria-expanded',open?'true':'false');
+});
+var filterBtns=document.querySelectorAll('.filter-btn');
+var cards=document.querySelectorAll('#listaItens .card');
+var busca=document.getElementById('busca');
+var sem=document.getElementById('semResultado');
+var filtroAtual='todos';
+function aplicar(){
+  var termo=(busca.value||'').toLowerCase().trim();
+  var visiveis=0;
+  cards.forEach(function(card){
+    var cat=card.getAttribute('data-cat');
+    var nome=card.getAttribute('data-name');
+    var okCat=(filtroAtual==='todos'||cat===filtroAtual);
+    var okBusca=(!termo||nome.indexOf(termo)!==-1);
+    var show=okCat&&okBusca;
+    card.classList.toggle('hidden',!show);
+    if(show)visiveis++;
+  });
+  sem.classList.toggle('hidden',visiveis!==0);
+}
+filterBtns.forEach(function(btn){
+  btn.addEventListener('click',function(){
+    filterBtns.forEach(function(b){b.classList.remove('active');});
+    btn.classList.add('active');
+    filtroAtual=btn.getAttribute('data-filter');
+    aplicar();
+  });
+});
+busca.addEventListener('input',aplicar);
+var form=document.getElementById('simForm');
+form.addEventListener('submit',function(e){
+  e.preventDefault();
+  var armSel=document.getElementById('armacao');
+  var lenteSel=document.getElementById('lente');
+  var extraSel=document.getElementById('extra');
+  var parcSel=document.getElementById('parcelas');
+  var nome=document.getElementById('nome').value.trim();
+  var armOpt=armSel.options[armSel.selectedIndex];
+  var lenteOpt=lenteSel.options[lenteSel.selectedIndex];
+  var extraOpt=extraSel.options[extraSel.selectedIndex];
+  var total=parseFloat(armOpt.getAttribute('data-preco'))+parseFloat(lenteOpt.getAttribute('data-preco'))+parseFloat(extraSel.value);
+  var parcelas=parseInt(parcSel.value,10);
+  var valorParcela=total/parcelas;
+  function fmt(v){return v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});}
+  var resultado=document.getElementById('resultado');
+  resultado.innerHTML='';
+  var h=document.createElement('h3');h.textContent='Resumo da sua simulação';resultado.appendChild(h);
+  var p1=document.createElement('p');p1.textContent=(nome?nome+', seus':'Seus')+' óculos ilustrativos: '+armOpt.getAttribute('data-nome')+' + '+lenteOpt.getAttribute('data-nome')+' + '+extraOpt.getAttribute('data-nome')+'.';resultado.appendChild(p1);
+  var p2=document.createElement('p');p2.innerHTML='';var strong=document.createElement('strong');strong.textContent='Total ilustrativo: '+fmt(total);p2.appendChild(strong);resultado.appendChild(p2);
+  var p3=document.createElement('p');p3.textContent=parcelas>1?('Ou '+parcelas+'x de '+fmt(valorParcela)+' sem juros (ilustrativo).'):('Pagamento à vista (ilustrativo).');resultado.appendChild(p3);
+  var p4=document.createElement('p');p4.textContent='Isto é apenas uma demonstração de portfólio — nenhum pedido foi feito.';resultado.appendChild(p4);
+});
+})();
+</script>
+</body>
+</html>
